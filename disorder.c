@@ -6,23 +6,22 @@
 /*   By: idaitihy <idaitihy@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 10:02:20 by idaitihy          #+#    #+#             */
-/*   Updated: 2026/12/24 10:02:23 by idaitihy         ###   ########.fr       */
+/*   Updated: 2026/12/27 12:02:44 by idaitihy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-double	ft_disorder(t_node *a)
+double	ft_disorder(t_data *data)
 {
 	t_node	*s1;
 	t_node	*s2;
-	double	disorder;
 	int		total_p;
 	int		mistakes;
 
-	if (!a || !a->next)
+	if (!data || !data->a || !data->a->next)
 		return (0);
-	s1 = a;
+	s1 = data->a;
 	total_p = 0;
 	mistakes = 0;
 	while (s1 != NULL)
@@ -37,6 +36,5 @@ double	ft_disorder(t_node *a)
 		}
 		s1 = s1->next;
 	}
-	disorder = (double)mistakes / total_p;
-	return (disorder);
+	return ((double) mistakes / total_p);
 }

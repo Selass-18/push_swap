@@ -1,25 +1,27 @@
 #include "push_swap.h"
+#include <stdio.h>
 int	main(int argc, char **argv)
 {
-	t_data	d;
+	t_data	data;
 	int		strategy;
 	int		bench;
-	int		start;
+	int		i;
 
 	if (argc < 2)
 		return (0);
-	start = ft_flags(argc, argv, &strategy, &bench);
-	if (start < 0 || start >= argc)
+	data = (t_data){0};
+	i = ft_flags(argc, argv, &strategy, &bench);
+	if (i == -1)
 		return (write(2, "Error\n", 6), 1);
-	d = (t_data){0};
-	d.a = ft_fill(argc - start + 1, argv + start - 1);
-	if (!d.a)
-		return (1);
-	if (ft_dupl(d.a) < 0)
-		return (ft_lstclear(&d.a), 1);
-	if (!ft_is_sorted(d.a))
-		ft_selection_sort(&d);
-	ft_lstclear(&d.a);
-	ft_lstclear(&d.b);
+	data.a = ft_fill(argc - (i - 1), argv + (i - 1));
+	if (!data.a || ft_dupl(data.a) == -1)
+		return (ft_lstclear(&data.a), 1);
+	data.disorder = ft_disorder(&data);
+	if (!ft_is_sorted(data.a))
+		ft_select_strategy(strategy, &data);
+	if (bench)
+		ft_bench(&data, strategy);
+	ft_lstclear(&data.a);
+	ft_lstclear(&data.b);
 	return (0);
 }

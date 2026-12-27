@@ -6,7 +6,7 @@
 /*   By: idaitihy <idaitihy@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 14:49:09 by idaitihy          #+#    #+#             */
-/*   Updated: 2026/12/26 20:59:59 by idaitihy         ###   ########.fr       */
+/*   Updated: 2026/12/27 16:13:19 by idaitihy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,18 +53,31 @@ typedef struct s_data
 	int		rra;
 	int		rrb;
 	int		rrr;
+	double	disorder;
 }	t_data;
 
 /* Flag parsing */
 int		ft_strcmp(const char *str1, const char *str2);
 int		ft_flags(int ac, char **av, int *strategy, int *bench);
+void	ft_select_strategy(int strategy, t_data *data);
 
-/* disorder*/
-double	ft_disorder(t_node *a);
+/* Bench */
+void	ft_putchar(char c);
+void	ft_putnbr(int nb);
+int		ft_total_ops(t_data *data);
+void	ft_print_disorder(double disorder);
+void	ft_print_strategy(int number);
+void	ft_bench(t_data *data, int strategy);
+void	operations_1(t_data *data);
+void	operations_2(t_data *data);
+
+/* disorder */
+double	ft_disorder(t_data *data);
 
 /* split */
 char	**ft_split(char const *s, char c);
 void	ft_free_split(char **arr);
+
 /* Parsing & stack initialization */
 long	ft_atoi(const char *str);
 int		ft_dupl(t_node *lst);
@@ -95,6 +108,7 @@ void	ft_rra(t_data *d);
 void	ft_rrb(t_data *d);
 void	ft_rrr(t_data *d);
 int		ft_is_sorted(t_node *s);
+
 /* simple Algorithm */
 int		ft_min_pos(t_node *a);
 void	ft_bring_top(t_data *d, int pos);
