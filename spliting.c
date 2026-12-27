@@ -5,65 +5,100 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: idaitihy <idaitihy@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/25 10:30:11 by idaitihy          #+#    #+#             */
-/*   Updated: 2026/12/25 18:36:10 by idaitihy         ###   ########.fr       */
+/*   Created: 2026/10/29 12:36:21 by idaitihy          #+#    #+#             */
+/*   Updated: 2026/12/26 20:57:21 by idaitihy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	count_words(char *s)
+static int	count_word(char const *s, char c)
 {
-    int i = 0;
-    int count = 0;
-    while(s[i] != '\0')
-    {
-        while(s[i] == ' ' && s[i] != '\0')
-            i++;
-        if(s[i] != ' ' && s[i] != '\0')
-        {
-            count++;
-            while(s[i] != ' ' && s[i] != '\0')
-                i++;
-        }
-    }
-    return count;
+	int	i;
+	int	count;
+
+	i = 0;
+	count = 0;
+	while (s[i] != '\0')
+	{
+		while (s[i] != '\0' && s[i] == c)
+			i++;
+		if (s[i] != '\0')
+			count++;
+		while (s[i] != '\0' && s[i] != c)
+			i++;
+	}
+	return (count);
 }
 
-static char	*copy_word(char *s, int len)
+static char	*get_word(char const *s, int start, int end)
 {
-	char	*copy;
 	int		i;
+	int		len;
+	char	*arr;
 
-	copy = malloc(len + 1);
-	if (!copy)
+	len = end - start;
+	arr = malloc((len + 1) * sizeof(char));
+	if (arr == NULL)
 		return (NULL);
 	i = 0;
 	while (i < len)
 	{
-		copy[i] = s[i];
+		arr[i] = s[start + i];
 		i++;
 	}
-	copy[i] = '\0';
-	return (copy);
+	arr[i] = '\0';
+	return (arr);
 }
 
-void	ft_free_split(char **arr)
+static void	my_free(char **res, int i)
+{
+	while (i > 0)
+	{
+		i--;
+		free(res[i]);
+	}
+	free(res);
+}
+
+static int	fill_word(char **res, char const *s, char c)
 {
 	int	i;
+	int	j;
+	int	start;
 
-	if(!arr)
-        return ;
-    
 	i = 0;
-	while(arr[i] != NULL){
-        free(arr[i]);
-        i++;
-    }
-    free(arr);
+	j = 0;
+	while (s[i] != '\0')
+	{
+		while (s[i] != '\0' && s[i] == c)
+			i++;
+		if (s[i] == '\0')
+			break ;
+		start = i;
+		while (s[i] != '\0' && s[i] != c)
+			i++;
+		res[j] = get_word(s, start, i);
+		if (res[j] == NULL)
+			return (my_free(res, j), 0);
+		j++;
+	}
+	res[j] = NULL;
+	return (1);
 }
 
-int main (){
-    char str[] = "idriss a a a a ";
-    printf("%d\n", count_words(str));
+char	**ft_split(char const *s, char c)
+{
+	char	**res;
+	int		words;
+
+	if (s == NULL)
+		return (NULL);
+	words = count_word(s, c);
+	res = malloc((words + 1) * sizeof(char *));
+	if (res == NULL)
+		return (NULL);
+	if (!fill_word(res, s, c))
+		return (NULL);
+	return (res);
 }

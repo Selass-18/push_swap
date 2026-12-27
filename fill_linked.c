@@ -6,7 +6,7 @@
 /*   By: idaitihy <idaitihy@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 12:51:37 by idaitihy          #+#    #+#             */
-/*   Updated: 2026/12/23 13:19:43 by idaitihy         ###   ########.fr       */
+/*   Updated: 2026/12/26 22:04:28 by idaitihy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,30 +18,48 @@ void	ft_clear_nul(t_node **stack)
 	write(2, "Error\n", 6);
 }
 
+static int	add_words(t_node **stack, char *arg)
+{
+	char	**words;
+	t_node	*node;
+	long	temp;
+	int		i;
+
+	words = ft_split(arg, ' ');
+	if (!words)
+		return (0);
+	if (!words[0])
+		return (ft_free_split(words), 0);
+	i = 0;
+	while (words[i])
+	{
+		temp = ft_atoi(words[i]);
+		if (temp == ERROR)
+			return (ft_free_split(words), 0);
+		node = ft_lstnew(temp);
+		if (!node)
+			return (ft_free_split(words), 0);
+		ft_lstadd_back(stack, node);
+		i++;
+	}
+	ft_free_split(words);
+	return (1);
+}
+
 t_node	*ft_fill(int argc, char **argv)
 {
 	int		i;
-	long	temp;
-	t_node	*current;
 	t_node	*stack;
 
 	i = 1;
 	stack = NULL;
 	while (i < argc)
 	{
-		temp = ft_atoi(argv[i]);
-		if (temp == ERROR)
+		if (!add_words(&stack, argv[i]))
 		{
 			ft_clear_nul(&stack);
 			return (NULL);
 		}
-		current = ft_lstnew(temp);
-		if (!current)
-		{
-			ft_clear_nul(&stack);
-			return (NULL);
-		}
-		ft_lstadd_back(&stack, current);
 		i++;
 	}
 	return (stack);

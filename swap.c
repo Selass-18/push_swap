@@ -6,7 +6,7 @@
 /*   By: idaitihy <idaitihy@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 13:30:16 by idaitihy          #+#    #+#             */
-/*   Updated: 2026/12/23 14:28:15 by idaitihy         ###   ########.fr       */
+/*   Updated: 2026/12/26 21:53:58 by idaitihy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,24 +26,24 @@ void	ft_swap(t_node **stack)
 	*stack = second;
 }
 
-void	ft_sa(t_data *d)
+void	ft_sa(t_data *data)
 {
-	ft_swap(&d->a);
-	d->sa++;
+	ft_swap(&data->a);
+	data->sa++;
 	write(1, "sa\n", 3);
 }
 
-void	ft_sb(t_data *d)
+void	ft_sb(t_data *data)
 {
-	ft_swap(&d->b);
-	d->sb++;
+	ft_swap(&data->b);
+	data->sb++;
 	write(1, "sb\n", 3);
 }
 
-void	ft_ss(t_data *d)
+void	ft_ss(t_data *data)
 {
-	ft_swap(&d->a);
-	ft_swap(&d->b);
-	d->ss++;
+	ft_swap(&data->a);
+	ft_swap(&data->b);
+	data->ss++;
 	write(1, "ss\n", 3);
 }

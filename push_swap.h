@@ -6,7 +6,7 @@
 /*   By: idaitihy <idaitihy@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 14:49:09 by idaitihy          #+#    #+#             */
-/*   Updated: 2026/12/25 10:12:59 by idaitihy         ###   ########.fr       */
+/*   Updated: 2026/12/26 20:59:59 by idaitihy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,6 +61,10 @@ int		ft_flags(int ac, char **av, int *strategy, int *bench);
 
 /* disorder*/
 double	ft_disorder(t_node *a);
+
+/* split */
+char	**ft_split(char const *s, char c);
+void	ft_free_split(char **arr);
 /* Parsing & stack initialization */
 long	ft_atoi(const char *str);
 int		ft_dupl(t_node *lst);
