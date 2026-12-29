@@ -6,7 +6,7 @@
 /*   By: idaitihy <idaitihy@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 14:49:09 by idaitihy          #+#    #+#             */
-/*   Updated: 2026/12/27 16:13:19 by idaitihy         ###   ########.fr       */
+/*   Updated: 2026/12/28 10:34:38 by idaitihy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,9 @@ typedef struct s_data
 int		ft_strcmp(const char *str1, const char *str2);
 int		ft_flags(int ac, char **av, int *strategy, int *bench);
 void	ft_select_strategy(int strategy, t_data *data);
-
+void	ft_adaptive_sort(t_data *data);
+void	ft_sort_3(t_data *data);
+void	ft_sort_5(t_data *data);
 /* Bench */
 void	ft_putchar(char c);
 void	ft_putnbr(int nb);
