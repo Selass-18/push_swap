@@ -6,7 +6,7 @@
 /*   By: idaitihy <idaitihy@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 14:49:09 by idaitihy          #+#    #+#             */
-/*   Updated: 2026/12/28 10:34:38 by idaitihy         ###   ########.fr       */
+/*   Updated: 2026/12/31 11:19:09 by idaitihy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 
 # include <unistd.h>
 # include <stdlib.h>
-# include <stdio.h>
 
 # ifndef INT_MAX
 #  define INT_MAX 2147483647
@@ -59,10 +58,13 @@ typedef struct s_data
 /* Flag parsing */
 int		ft_strcmp(const char *str1, const char *str2);
 int		ft_flags(int ac, char **av, int *strategy, int *bench);
+
+/* Strategy selection */
 void	ft_select_strategy(int strategy, t_data *data);
 void	ft_adaptive_sort(t_data *data);
 void	ft_sort_3(t_data *data);
 void	ft_sort_5(t_data *data);
+
 /* Bench */
 void	ft_putchar(char c);
 void	ft_putnbr(int nb);
@@ -73,10 +75,10 @@ void	ft_bench(t_data *data, int strategy);
 void	operations_1(t_data *data);
 void	operations_2(t_data *data);
 
-/* disorder */
+/* Disorder */
 double	ft_disorder(t_data *data);
 
-/* split */
+/* Split */
 char	**ft_split(char const *s, char c);
 void	ft_free_split(char **arr);
 
@@ -111,9 +113,16 @@ void	ft_rrb(t_data *d);
 void	ft_rrr(t_data *d);
 int		ft_is_sorted(t_node *s);
 
-/* simple Algorithm */
+/* Simple algorithm */
 int		ft_min_pos(t_node *a);
 void	ft_bring_top(t_data *d, int pos);
 void	ft_selection_sort(t_data *d);
+
+/* Medium algorithm */
+void	ft_set_index(t_node *a);
+int		chunk_size(t_node *a);
+int		ft_max_pos(t_node *b);
+void	ft_bring_top_b(t_data *d, int pos);
+void	ft_medium_sort(t_data *data);
 
 #endif
