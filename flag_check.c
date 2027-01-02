@@ -6,7 +6,7 @@
 /*   By: idaitihy <idaitihy@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 13:12:24 by idaitihy          #+#    #+#             */
-/*   Updated: 2026/12/26 21:37:59 by idaitihy         ###   ########.fr       */
+/*   Updated: 2027/01/02 10:20:51 by idaitihy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ static int	is_flag(char *arg)
 static int	get_strategy(char *arg)
 {
 	static char	*strategy[4] = {
-		"--adaptive", "--simple", "--medium", "--complex"
+		"--adaptive", "--simple", "--medium", "--complex",
 	};
 	int			i;
 

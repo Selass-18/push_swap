@@ -6,7 +6,7 @@
 /*   By: idaitihy <idaitihy@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 11:36:59 by idaitihy          #+#    #+#             */
-/*   Updated: 2026/12/31 11:43:04 by idaitihy         ###   ########.fr       */
+/*   Updated: 2027/01/02 11:27:56 by idaitihy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,12 +72,10 @@ void	ft_adaptive_sort(t_data *data)
 		ft_sort_3(data);
 	else if (i == 5)
 		ft_sort_5(data);
-	else if (data->disorder < 0.2)
+	if (data->disorder < 0.2)
 		ft_selection_sort(data);
 	else if (data->disorder < 0.5)
-		ft_medium_sort(data);
-	else
-		ft_medium_sort(data);
+		medium(data);
 }
 
 void	ft_select_strategy(int strategy, t_data *data)
@@ -94,7 +92,7 @@ void	ft_select_strategy(int strategy, t_data *data)
 	else if (strategy == SIMPLE)
 		ft_selection_sort(data);
 	else if (strategy == MEDIUM)
-		ft_medium_sort(data);
+		medium(data);
 	else
 		ft_adaptive_sort(data);
 }

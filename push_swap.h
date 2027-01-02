@@ -6,7 +6,7 @@
 /*   By: idaitihy <idaitihy@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 14:49:09 by idaitihy          #+#    #+#             */
-/*   Updated: 2026/12/31 11:19:09 by idaitihy         ###   ########.fr       */
+/*   Updated: 2027/01/02 10:19:28 by idaitihy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -119,10 +119,10 @@ void	ft_bring_top(t_data *d, int pos);
 void	ft_selection_sort(t_data *d);
 
 /* Medium algorithm */
-void	ft_set_index(t_node *a);
-int		chunk_size(t_node *a);
-int		ft_max_pos(t_node *b);
-void	ft_bring_top_b(t_data *d, int pos);
-void	ft_medium_sort(t_data *data);
-
+void	ft_indexing(t_node *node);
+int		ft_chunk_size(int size);
+int		ft_max_pos(t_node *b, int max);
+void	medium(t_data *data);
+void	push_to_b(t_data *data, int size);
+void	push_back(t_data *data);
 #endif

@@ -5,72 +5,100 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: idaitihy <idaitihy@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/31 11:08:28 by idaitihy          #+#    #+#             */
-/*   Updated: 2026/12/31 11:57:58 by idaitihy         ###   ########.fr       */
+/*   Created: 2026/12/29 17:03:50 by aakhiyat          #+#    #+#             */
+/*   Updated: 2027/01/02 10:20:11 by idaitihy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	ft_max_pos(t_node *b)
+int	ft_chunk_size(int size)
 {
-	int		max_value;
-	int		max_index;
-	int		index;
-	t_node	*current;
+	int	i;
 
-	if (!b)
-		return (0);
-	current = b;
-	max_value = current->value;
-	max_index = 0;
-	index = 0;
-	while (current != NULL)
+	i = 1;
+	while ((long long)i * i < size)
+		i++;
+	return (i);
+}
+
+int	ft_max_pos(t_node *b, int max)
+{
+	int	pos;
+
+	pos = 0;
+	while (b)
 	{
-		if (max_value < current->value)
+		if (b->index == max)
+			return (pos);
+		pos++;
+		b = b->next;
+	}
+	return (-1);
+}
+
+void	ft_indexing(t_node *node)
+{
+	t_node	*current;
+	t_node	*compare;
+
+	current = node;
+	while (current)
+	{
+		current->index = 0;
+		compare = node;
+		while (compare)
 		{
-			max_value = current->value;
-			max_index = index;
+			if (current->value > compare->value)
+				current->index++;
+			compare = compare->next;
 		}
-		index++;
 		current = current->next;
 	}
-	return (max_index);
 }
 
-int	chunk_size(t_node *a)
+void	push_to_b(t_data *data, int size)
 {
-	int	size;
-	int	i;
+	int	chunk_size;
+	int	current_chunk;
+	int	pushed;
 
-	size = ft_lstsize(a);
-	i = 0;
-	while ((i + 1) * (i + 1) <= size)
-		i++;
-	return (i * 3 / 2);
-}
-
-void	ft_bring_top_b(t_data *d, int pos)
-{
-	int	size;
-	int	i;
-
-	size = ft_lstsize(d->b);
-	i = 0;
-	if (size - pos < pos)
+	pushed = 0;
+	chunk_size = ft_chunk_size(size);
+	while (data->a)
 	{
-		while (i < size - pos)
+		current_chunk = pushed / chunk_size;
+		if (data->a->index / chunk_size == current_chunk)
 		{
-			ft_rrb(d);
-			i++;
+			ft_pb(data);
+			pushed++;
 		}
+		else
+			ft_ra(data);
 	}
-	else
+}
+
+void	push_back(t_data *data)
+{
+	int	size;
+	int	pos;
+
+	size = ft_lstsize(data->b);
+	while (data->b)
 	{
-		while (i < pos)
+		pos = ft_max_pos(data->b, size - 1);
+		if (pos <= size / 2)
 		{
-			ft_rb(d);
-			i++;
+			while (pos-- > 0)
+				ft_rb(data);
 		}
+		else
+		{
+			pos = size - pos;
+			while (pos-- > 0)
+				ft_rrb(data);
+		}
+		ft_pa(data);
+		size--;
 	}
 }
